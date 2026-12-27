@@ -12,7 +12,7 @@ function showMessage(message) {
 }
 
 function showError(err) {
-  const elem = showMessage(err);
+  const elem = showMessage(err.message);
   elem.classList.add('error');
 }
 

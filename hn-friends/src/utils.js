@@ -40,7 +40,7 @@ function loadData(...keys) {
         deserialize(data);
         resolve(data);
       } else {
-        reject(browser.runtime.lastError);
+        reject(chrome.runtime.lastError);
       }
     });
   });
@@ -53,7 +53,7 @@ function setData(values) {
       if (!chrome.runtime.lastError) {
         resolve();
       } else {
-        reject(browser.runtime.lastError);
+        reject(chrome.runtime.lastError);
       }
     });
   });
@@ -79,6 +79,6 @@ async function addTag(username, tag) {
 
 function css(styles) {
   const sheet = document.createElement('style');
-  sheet.innerHTML = styles;
+  sheet.textContent = styles;
   document.head.appendChild(sheet);
 }

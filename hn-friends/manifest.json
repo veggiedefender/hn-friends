@@ -1,7 +1,7 @@
 {
-  "manifest_version": 2,
+  "manifest_version": 3,
   "name": "hn-friends",
-  "version": "1.2",
+  "version": "1.4",
   "description": "Highlight and tag your friends on Hacker News.",
   "icons": {
     "48": "icons/48.png",
@@ -10,7 +10,10 @@
   },
   "permissions": ["storage"],
   "web_accessible_resources": [
-    "img/tag.svg"
+    {
+      "resources": ["img/tag.svg"],
+      "matches": ["https://news.ycombinator.com/*"]
+    }
   ],
   "content_scripts": [
     {
@@ -22,13 +25,21 @@
       "js": ["src/user.js"]
     }
   ],
-  "browser_action": {
-    "browser_style": false,
+  "action": {
     "default_icon": {
       "48": "icons/48.png",
       "96": "icons/96.png"
     },
     "default_title": "HN Friends",
     "default_popup": "popup/popup.html"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "{f7407178-16a6-429f-9aa4-620fe109984d}",
+      "strict_min_version": "142.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    }
   }
 }

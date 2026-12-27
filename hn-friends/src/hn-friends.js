@@ -1,4 +1,5 @@
-const users = document.getElementsByClassName('hnuser');
+// #me is the logged-in user's own link in the page header.
+const users = document.querySelectorAll('a[href^="user?id="]:not(#me)');
 
 css(`
   .friends {
@@ -14,7 +15,7 @@ css(`
 
 function addTagElement(user, tag) {
   const img = document.createElement('img');
-  img.src = chrome.extension.getURL('img/tag.svg');
+  img.src = chrome.runtime.getURL('img/tag.svg');
   img.className = 'tag';
   img.title = tag;
   user.parentElement.insertBefore(img, user.nextSibling);
