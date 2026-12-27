@@ -15,7 +15,7 @@ css(`
 
 function addTagElement(user, tag) {
   const img = document.createElement('img');
-  img.src = chrome.extension.getURL('img/tag.svg');
+  img.src = chrome.runtime.getURL('img/tag.svg');
   img.className = 'tag';
   img.title = tag;
   user.parentElement.insertBefore(img, user.nextSibling);
