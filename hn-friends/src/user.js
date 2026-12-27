@@ -1,6 +1,6 @@
-const user = document.getElementsByClassName('hnuser')[0];
-const username = user.innerHTML;
 const tableRow = document.getElementsByClassName('athing')[0];
+const user = tableRow.querySelector('a[href^="user?id="]');
+const username = user.innerHTML;
 
 function andReload(fn) {
   return async () => {

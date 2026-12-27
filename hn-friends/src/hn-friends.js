@@ -1,4 +1,5 @@
-const users = document.getElementsByClassName('hnuser');
+// #me is the logged-in user's own link in the page header.
+const users = document.querySelectorAll('a[href^="user?id="]:not(#me)');
 
 css(`
   .friends {
